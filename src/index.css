@@ -1,0 +1,189 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;0,14..32,900;1,14..32,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base ───────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    /* Prevent layout shift from scrollbar appearing */
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    background-color: #060b18;
+    color: #f1f5f9;
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+    line-height: 1.6;
+    /* Prevent iOS tap highlight */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Respect user motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    html { scroll-behavior: auto !important; }
+  }
+
+  ::selection {
+    background: rgba(59, 130, 246, 0.35);
+    color: #fff;
+  }
+
+  ::-webkit-scrollbar       { width: 4px; }
+  ::-webkit-scrollbar-track  { background: #03060f; }
+  ::-webkit-scrollbar-thumb  { background: #1d4ed8; border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
+
+  /* Remove default focus outline; we provide our own */
+  :focus-visible {
+    outline: 2px solid rgba(59, 130, 246, 0.7);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  input:focus, textarea:focus { outline: none; }
+  button { cursor: pointer; }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+/* ─── Components ─────────────────────────────────────────── */
+@layer components {
+  /* Glassmorphism card */
+  .glass {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* Section heading with centred underline bar */
+  .section-line::after {
+    content: '';
+    display: block;
+    width: 48px;
+    height: 2px;
+    background: linear-gradient(90deg, #3b82f6, #06b6d4);
+    border-radius: 99px;
+    margin: 12px auto 0;
+  }
+
+  /* Pill-style section label */
+  .section-label {
+    @apply inline-block px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20
+           text-blue-400 text-xs font-bold uppercase tracking-widest mb-3;
+  }
+
+  /* Primary gradient button */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl
+           bg-gradient-to-r from-blue-600 to-cyan-500
+           text-white font-bold text-sm
+           shadow-[0_0_20px_rgba(59,130,246,0.35),0_4px_15px_rgba(0,0,0,0.3)]
+           hover:shadow-[0_0_32px_rgba(59,130,246,0.5),0_8px_25px_rgba(0,0,0,0.4)]
+           hover:scale-105 transition-all duration-200;
+  }
+
+  /* Ghost button */
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl
+           glass border border-white/10
+           text-white font-bold text-sm
+           hover:border-blue-500/40 hover:bg-blue-500/10
+           hover:scale-105 transition-all duration-200;
+  }
+}
+
+/* ─── Utilities ──────────────────────────────────────────── */
+@layer utilities {
+  /* Fine-grained opacity values Tailwind v3 doesn't auto-generate */
+  .bg-white\/3  { background-color: rgb(255 255 255 / 0.03); }
+  .bg-white\/6  { background-color: rgb(255 255 255 / 0.06); }
+  .bg-white\/8  { background-color: rgb(255 255 255 / 0.08); }
+  .border-white\/6 { border-color: rgb(255 255 255 / 0.06); }
+  .border-white\/8 { border-color: rgb(255 255 255 / 0.08); }
+
+  /* Shimmer gradient text */
+  .text-shimmer {
+    background: linear-gradient(90deg, #3b82f6 0%, #06b6d4 40%, #60a5fa 70%, #3b82f6 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s linear infinite;
+  }
+
+  /* Glow button shadow utility */
+  .btn-glow {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.35), 0 4px 15px rgba(0, 0, 0, 0.3);
+  }
+  .btn-glow:hover {
+    box-shadow: 0 0 32px rgba(59, 130, 246, 0.5), 0 8px 25px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Animation entry helpers — opacity set to 0 before animation fires */
+  .anim-fade-in {
+    opacity: 0;
+    animation: fadeInUp 0.6s ease forwards;
+  }
+  .anim-delay-1 { animation-delay: 0.1s; }
+  .anim-delay-2 { animation-delay: 0.2s; }
+  .anim-delay-3 { animation-delay: 0.3s; }
+  .anim-delay-4 { animation-delay: 0.4s; }
+  .anim-delay-5 { animation-delay: 0.5s; }
+  .anim-delay-6 { animation-delay: 0.6s; }
+}
+
+/* ─── Keyframes ──────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50%       { opacity: 0.65; transform: scale(1.06); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+/* ─── Image loading shimmer placeholder ─────────────────── */
+.img-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.04) 25%,
+    rgba(255,255,255,0.08) 50%,
+    rgba(255,255,255,0.04) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmerBg 1.5s infinite;
+}
+
+@keyframes shimmerBg {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
